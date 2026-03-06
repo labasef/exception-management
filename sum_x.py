@@ -44,8 +44,9 @@ def sum_x(*args, complex_handler=None):
 def main():
     # args contains non-number values and complex numbers
     args = (1, 2, 3, "z", 4, 5, 4 + 3j, 6, 7, 8, 9, 10, "x")
-    handlers = [abs, lambda x: x.real, lambda x: x.imag, lambda x: x.conjugate(), None]
-    for handler in handlers:
+    handlers = [abs, lambda x: x.real, lambda x: x.imag, lambda x: x.conjugate(), None, str]
+    for i, handler in enumerate(handlers):
+        print(f"\nTest with complex handler {i}")
         try:
             result = sum_x(*args, complex_handler=handler)
             header = "Full success!"
