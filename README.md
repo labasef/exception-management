@@ -952,6 +952,22 @@ def log_call_stack():
         print(f"{frame_info.filename}:{frame_info.lineno} in {frame_info.function}")
 ```
 
+### 7. **Retry Decorator for Transient Failures**
+
+The `retry` decorator in `retry_decorator.py` retries synchronous or asynchronous
+functions when specific exceptions occur.
+
+```python
+from retry_decorator import retry
+
+@retry(ValueError, tries=3, delay=0.5)
+def flaky_operation():
+    # ... do work that may transiently fail ...
+    return "ok"
+```
+
+A runnable example is available in `retry_demo.py`.
+
 ---
 
 ## Summary
@@ -979,4 +995,3 @@ Error handling in Python is about writing resilient code that fails gracefully a
 - [Python Documentation: Exception Handling](https://docs.python.org/3/tutorial/errors.html)
 - [PEP 409: Suppressing exception context](https://www.python.org/dev/peps/pep-0409/)
 - [PEP 3134: Exception Chaining and Embedded Tracebacks](https://www.python.org/dev/peps/pep-3134/)
-
